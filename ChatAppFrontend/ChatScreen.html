@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat Application</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SignalR JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            height: 100vh;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        #header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-list {
+            height: 80vh;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .user-item:hover {
+            background-color: #e9ecef;
+        }
+
+        .user-item.active {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #6c757d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 80vh;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            background-color: white;
+        }
+
+        .chat-header {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: bold;
+            background-color: #f1f3f5;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            max-width: 75%;
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 18px;
+            position: relative;
+            word-wrap: break-word;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background-color: #007bff;
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background-color: #e9ecef;
+            color: #212529;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-sender {
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .message-time {
+            font-size: 11px;
+            text-align: right;
+            margin-top: 5px;
+            opacity: 0.7;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #dee2e6;
+            background-color: #f8f9fa;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ced4da;
+            border-radius: 20px;
+            margin-right: 10px;
+            outline: none;
+        }
+
+        .chat-input button {
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .online-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #28a745;
+            margin-left: auto;
+        }
+
+        .offline-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #6c757d;
+            margin-left: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12 shadow-lg bg-light my-2 p-3 rounded" id="header">
+                <h4 class="mb-0" id="welcome-text"></h4>
+                <button class="btn btn-outline-danger btn-sm" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+        <div class="row d-flex justify-content-between">
+            <div class="col-sm-4 shadow-lg bg-light p-3">
+                <h4>All Users</h4>
+                <div class="user-list" id="users-list"></div>
+            </div>
+            <div class="col-sm-8 shadow-lg bg-light p-0">
+                <div class="chat-container">
+                    <div class="chat-header" id="current-chat-user">Select a user to start chatting</div>
+                    <div class="chat-messages" id="chat-messages"></div>
+                    <div class="chat-input">
+                        <input type="text" id="message-input" placeholder="Type a message..." disabled />
+                        <button class="btn btn-primary" id="send-btn" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            // Get logged-in user from localStorage
+            let logInUser = JSON.parse(localStorage.getItem("logInUserData"));
+            if (!logInUser) location.href = "index.html";
+            $("#welcome-text").text("Welcome, " + logInUser.username);
+
+            const apiBase = "https://localhost:7110/api/Auth";
+
+            // Fetch all users
+            function fetchUsers() {
+                $.ajax({
+                    url: apiBase + "/users",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify({ Id: logInUser.id }), // send JSON body
+                    success: function (users) {
+                        console.log(users)
+                        // alert("data is here")
+                        populateUsersList(users);
+                    },
+                    error: function (err) { console.log(err); }
+                });
+
+
+            }
+
+            // Logout
+            $("#logout-btn").click(() => {
+                localStorage.removeItem("logInUserData");
+                location.href = "index.html";
+            });
+
+            // SignalR connection
+            const connection = new signalR.HubConnectionBuilder()
+                .withUrl("https://localhost:7110/chathub?userId=" + logInUser.id)
+                .configureLogging(signalR.LogLevel.Information)
+                .build();
+
+            connection.start().then(() => console.log("SignalR Connected")).catch(err => console.error(err.toString()));
+
+            connection.on("ReceiveMessage", (senderId, message, timestamp) => {
+                const senderItem = $(".user-item[data-userid='" + senderId + "']");
+                if (senderItem.length === 0) return;
+
+                const senderName = senderItem.find(".user-name").text();
+                const msgEl = `<div class="message received">
+                        <div class="message-sender">${senderName}</div>
+                        <div class="message-text">${message}</div>
+                        <div class="message-time">${new Date(timestamp).toLocaleTimeString()}</div>
+                       </div>`;
+                $("#chat-messages").append(msgEl);
+                $("#chat-messages").scrollTop($("#chat-messages")[0].scrollHeight);
+            });
+
+            // Populate users list
+            function populateUsersList(users) {
+                const list = $("#users-list");
+                list.empty();
+                users.forEach(u => {
+                    const el = `<div class="user-item" data-userid="${u.id}">
+                            <div class="user-avatar">${u.username.charAt(0)}</div>
+                            <div class="user-info"><div class="user-name">${u.username}</div></div>
+                            <div class="${u.isOnline ? 'online-status' : 'offline-status'}"></div>
+                        </div>`;
+                    list.append(el);
+                });
+
+                $(".user-item").click(function () {
+                    $(".user-item").removeClass("active");
+                    $(this).addClass("active");
+
+                    const userId = $(this).data("userid");
+                    const userName = $(this).find(".user-name").text();
+
+                    $("#current-chat-user").html(`${userName} <span class="${$(this).find(".online-status").length ? 'online-status' : 'offline-status'}" style="display:inline-block;margin-left:10px;"></span>`);
+                    $("#message-input").prop("disabled", false);
+                    $("#send-btn").prop("disabled", false);
+
+                    loadConversation(userId);
+                });
+            }
+
+            // Load conversation
+         function loadConversation(userId) {
+    $.ajax({
+        url: `${apiBase}/messages`,
+        type: "GET",
+        contentType: "application/json",
+        data: {
+            senderId: logInUser.id,       // Ensure lowercase 'id' per your localStorage
+            recieverId: userId
+        },
+        success: function (messages) {
+            const chat = $("#chat-messages");
+            chat.empty();
+            messages.forEach(m => {
+                const cls = m.senderUserId === logInUser.id ? "sent" : "received";
+                const senderName = cls === "sent" ? "" : m.senderUsername || "Unknown";
+                const msgEl = `<div class="message ${cls}">
+                                ${senderName ? `<div class="message-sender">${senderName}</div>` : ""}
+                                <div class="message-text">${m.messageText}</div>
+                                <div class="message-time">${new Date(m.timestamp).toLocaleTimeString()}</div>
+                           </div>`;
+                chat.append(msgEl);
+            });
+            chat.scrollTop(chat[0].scrollHeight);
+        },
+        error: function (err) {
+            console.error('Error loading messages:', err);
+        }
+    });
+}
+   // Send message
+            function sendMessage() {
+                const message = $("#message-input").val().trim();
+                if (!message) return;
+
+                const active = $(".user-item.active");
+                if (active.length === 0) return;
+                const receiverId = active.data("userid");
+
+                connection.invoke("SendMessage", logInUser.id, receiverId, message)
+                    .then(() => {
+                        const msgEl = `<div class="message sent">
+                                    <div class="message-text">${message}</div>
+                                    <div class="message-time">${new Date().toLocaleTimeString()}</div>
+                               </div>`;
+                        $("#chat-messages").append(msgEl);
+                        $("#chat-messages").scrollTop($("#chat-messages")[0].scrollHeight);
+                        $("#message-input").val("").focus();
+                    }).catch(err => console.error(err.toString()));
+            }
+
+            $("#send-btn").click(sendMessage);
+            $("#message-input").keypress(function (e) { if (e.which === 13) { sendMessage(); return false; } });
+
+            // Initial fetch
+            fetchUsers();
+        });
+    </script>
+</body>
+
+</html>
