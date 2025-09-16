@@ -56,7 +56,7 @@ namespace ChatApp.Controllers
                 .FirstOrDefaultAsync(u => u.Email == req.Email && u.Password == hashedPwd);
 
             if (user == null)
-                return Unauthorized("Invalid credentials.");
+                return Unauthorized("Invalid credentials...");
 
             user.IsOnline = true;
             await _context.SaveChangesAsync();
@@ -82,7 +82,6 @@ namespace ChatApp.Controllers
      )
      .OrderBy(m => m.Timestamp)
      .ToListAsync();
-
             return Ok(messages);
         }
 
@@ -117,5 +116,10 @@ namespace ChatApp.Controllers
                 return Convert.ToBase64String(hash);
             }
         }
+       
     }
 }
+
+
+
+

@@ -4964,11 +4964,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp\\ChatApp.csproj",
+      "projectUniqueName": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\ChatApp.csproj",
       "projectName": "ChatApp",
-      "projectPath": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp\\ChatApp.csproj",
+      "projectPath": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\ChatApp.csproj",
       "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp\\obj\\",
+      "outputPath": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

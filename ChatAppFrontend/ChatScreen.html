@@ -49,6 +49,7 @@
             margin-bottom: 5px;
             cursor: pointer;
             transition: background-color 0.2s;
+            position: relative;
         }
 
         .user-item:hover {
@@ -173,6 +174,22 @@
             background-color: #6c757d;
             margin-left: auto;
         }
+
+        .unread-count {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            background-color: #dc3545;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
     </style>
 </head>
 
@@ -189,7 +206,7 @@
         <div class="row d-flex justify-content-between">
             <div class="col-sm-4 shadow-lg bg-light p-3">
                 <h4>All Users</h4>
-                <div class="user-list" id="users-list"></div>
+                <div class="user-list" id="users-list">Loading users...</div>
             </div>
             <div class="col-sm-8 shadow-lg bg-light p-0">
                 <div class="chat-container">
@@ -214,6 +231,7 @@
             $("#welcome-text").text("Welcome, " + logInUser.username);
 
             const apiBase = "https://localhost:7110/api/Auth";
+            let unreadMessages = {}; // Store unread message counts
 
             // Fetch all users
             function fetchUsers() {
@@ -224,13 +242,10 @@
                     data: JSON.stringify({ Id: logInUser.id }), // send JSON body
                     success: function (users) {
                         console.log(users)
-                        // alert("data is here")
                         populateUsersList(users);
                     },
                     error: function (err) { console.log(err); }
                 });
-
-
             }
 
             // Logout
@@ -245,7 +260,19 @@
                 .configureLogging(signalR.LogLevel.Information)
                 .build();
 
-            connection.start().then(() => console.log("SignalR Connected")).catch(err => console.error(err.toString()));
+            connection.start().then(() => {
+                // Get unread messages count
+                connection.invoke("unreadSMS", logInUser.id)
+                    .then(response => {
+                        if (response) {
+                            console.log("Unread messages:", response);
+                            unreadMessages = response;
+                            updateUnreadCounts();
+                        }
+                    })
+                    .catch(err => console.error(err.toString()));
+                console.log("SignalR Connected")
+            }).catch(err => console.error(err.toString()));
 
             connection.on("ReceiveMessage", (senderId, message, timestamp) => {
                 const senderItem = $(".user-item[data-userid='" + senderId + "']");
@@ -259,17 +286,47 @@
                        </div>`;
                 $("#chat-messages").append(msgEl);
                 $("#chat-messages").scrollTop($("#chat-messages")[0].scrollHeight);
+                
+                // If this message is not from the currently selected user, increment unread count
+                const activeUserId = $(".user-item.active").data("userid");
+                if (activeUserId !== senderId) {
+                    if (!unreadMessages[senderId]) {
+                        unreadMessages[senderId] = 0;
+                    }
+                    unreadMessages[senderId]++;
+                    updateUnreadCounts();
+                }
             });
+
+            // Update unread message counts for all users
+            function updateUnreadCounts() {
+                $(".user-item").each(function() {
+                    const userId = $(this).data("userid");
+                    const count = unreadMessages[userId] || 0;
+                    
+                    // Remove existing unread count badge
+                    $(this).find(".unread-count").remove();
+                    
+                    // Add new badge if there are unread messages
+                    if (count > 0) {
+                        $(this).append(`<div class="unread-count">${count}</div>`);
+                    }
+                });
+            }
 
             // Populate users list
             function populateUsersList(users) {
                 const list = $("#users-list");
                 list.empty();
                 users.forEach(u => {
+                    const count = unreadMessages[u.id] || 0;
+                    const unreadBadge = count > 0 ? `<div class="unread-count">${count}</div>` : '';
+                    
                     const el = `<div class="user-item" data-userid="${u.id}">
                             <div class="user-avatar">${u.username.charAt(0)}</div>
                             <div class="user-info"><div class="user-name">${u.username}</div></div>
                             <div class="${u.isOnline ? 'online-status' : 'offline-status'}"></div>
+                            ${unreadBadge}
                         </div>`;
                     list.append(el);
                 });
@@ -285,41 +342,52 @@
                     $("#message-input").prop("disabled", false);
                     $("#send-btn").prop("disabled", false);
 
+                    // Reset unread count for this user when selected
+                    if (unreadMessages[userId] > 0) {
+                        unreadMessages[userId] = 0;
+                        updateUnreadCounts();
+                        
+                        // Notify server that messages have been read
+                        connection.invoke("MarkAsRead", logInUser.id, userId)
+                            .catch(err => console.error(err.toString()));
+                    }
+
                     loadConversation(userId);
                 });
             }
 
             // Load conversation
-         function loadConversation(userId) {
-    $.ajax({
-        url: `${apiBase}/messages`,
-        type: "GET",
-        contentType: "application/json",
-        data: {
-            senderId: logInUser.id,       // Ensure lowercase 'id' per your localStorage
-            recieverId: userId
-        },
-        success: function (messages) {
-            const chat = $("#chat-messages");
-            chat.empty();
-            messages.forEach(m => {
-                const cls = m.senderUserId === logInUser.id ? "sent" : "received";
-                const senderName = cls === "sent" ? "" : m.senderUsername || "Unknown";
-                const msgEl = `<div class="message ${cls}">
+            function loadConversation(userId) {
+                $.ajax({
+                    url: `${apiBase}/messages`,
+                    type: "GET",
+                    contentType: "application/json",
+                    data: {
+                        senderId: logInUser.id,       // Ensure lowercase 'id' per your localStorage
+                        recieverId: userId
+                    },
+                    success: function (messages) {
+                        const chat = $("#chat-messages");
+                        chat.empty();
+                        messages.forEach(m => {
+                            const cls = m.senderUserId === logInUser.id ? "sent" : "received";
+                            const senderName = cls === "sent" ? "" : m.senderUsername || "Unknown";
+                            const msgEl = `<div class="message ${cls}">
                                 ${senderName ? `<div class="message-sender">${senderName}</div>` : ""}
                                 <div class="message-text">${m.messageText}</div>
                                 <div class="message-time">${new Date(m.timestamp).toLocaleTimeString()}</div>
                            </div>`;
-                chat.append(msgEl);
-            });
-            chat.scrollTop(chat[0].scrollHeight);
-        },
-        error: function (err) {
-            console.error('Error loading messages:', err);
-        }
-    });
-}
-   // Send message
+                            chat.append(msgEl);
+                        });
+                        chat.scrollTop(chat[0].scrollHeight);
+                    },
+                    error: function (err) {
+                        console.error('Error loading messages:', err);
+                    }
+                });
+            }
+            
+            // Send message
             function sendMessage() {
                 const message = $("#message-input").val().trim();
                 if (!message) return;
@@ -339,10 +407,8 @@
                         $("#message-input").val("").focus();
                     }).catch(err => console.error(err.toString()));
             }
-
             $("#send-btn").click(sendMessage);
-            $("#message-input").keypress(function (e) { if (e.which === 13) { sendMessage(); return false; } });
-
+            $("#message-input").keypress(function (e) { if (e.which === 13) { sendMessage(); return false; } })
             // Initial fetch
             fetchUsers();
         });

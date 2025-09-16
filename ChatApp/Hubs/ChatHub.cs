@@ -11,6 +11,7 @@ namespace YourProject.Hubs
 {
     public class ChatHub : Hub
     {
+     
         private readonly AppDbContext _context;
         private static readonly ConcurrentDictionary<string, string> UserConnections = new();
 
@@ -119,7 +120,7 @@ namespace YourProject.Hubs
                     message.IsRead = true; // mark as read
                 }
 
-                // Single save to DB
+                // Single save to DB 
                 await _context.SaveChangesAsync();
             }
             catch (Exception ex)
@@ -127,5 +128,37 @@ namespace YourProject.Hubs
                 Console.WriteLine($"SendMessage Error: {ex.Message}");
             }
         }
+        public async Task<Dictionary<string, int>> unreadSMS(string id)
+        {
+            return await _context.Messages
+                .Where(m => !m.IsRead && m.ReceiverUserId == id.Trim())
+                .GroupBy(m => m.SenderUserId)
+                .ToDictionaryAsync(g => g.Key, g => g.Count());
+        }
+        public async Task MarkAsRead(string receiverId, string senderId)
+        {
+            try
+            {
+                var messages = await _context.Messages
+                    .Where(m => m.SenderUserId == senderId && m.ReceiverUserId == receiverId && !m.IsRead)
+                    .ToListAsync();
+
+                foreach (var message in messages)
+                {
+                    message.IsRead = true;
+                }
+                if (messages.Any())
+                {
+                    await _context.SaveChangesAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"MarkAsRead Error: {ex.Message}");
+            }
+        }
+
+
+
     }
 }
