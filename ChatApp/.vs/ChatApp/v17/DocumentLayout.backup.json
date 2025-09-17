@@ -11,16 +11,12 @@
       "RelativeMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|solutionrelative:controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|c:\\users\\admin\\raj_mishra\\chatapp_api_ui\\chatapp\\dbcontext\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|solutionrelative:dbcontext\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|c:\\users\\admin\\raj_mishra\\chatapp_api_ui\\chatapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|c:\\users\\admin\\raj_mishra\\chatapp_api_ui\\chatapp\\models\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|solutionrelative:models\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|c:\\users\\admin\\raj_mishra\\chatapp_api_ui\\chatapp\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|c:\\users\\admin\\raj_mishra\\chatapp_api_ui\\chatapp\\chatapp.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
@@ -31,8 +27,12 @@
       "RelativeMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|c:\\users\\admin\\raj_mishra\\chatapp_api_ui\\chatapp\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|solutionrelative:models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|c:\\users\\admin\\raj_mishra\\chatapp_api_ui\\chatapp\\dbcontext\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|solutionrelative:dbcontext\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|c:\\users\\admin\\raj_mishra\\chatapp_api_ui\\chatapp\\models\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5BB355DE-33B2-49DE-A40F-F647B58A106B}|ChatApp.csproj|solutionrelative:models\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -52,27 +52,26 @@
               "RelativeDocumentMoniker": "Hubs\\ChatHub.cs",
               "ToolTip": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\Hubs\\ChatHub.cs",
               "RelativeToolTip": "Hubs\\ChatHub.cs",
-              "ViewState": "AgIAAIQAAAAAAAAAAAAIwKAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAcwJ4AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-09-15T06:08:25.466Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 2,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAABUAAAAAAAAAAAAAAC8AAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T06:07:20.772Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T06:07:20.772Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 5,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\appsettings.json",
               "RelativeDocumentMoniker": "appsettings.json",
@@ -84,7 +83,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 6,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\DBContext\\AppDbContext.cs",
               "RelativeDocumentMoniker": "DBContext\\AppDbContext.cs",
@@ -92,12 +91,11 @@
               "RelativeToolTip": "DBContext\\AppDbContext.cs",
               "ViewState": "AgIAAAUAAAAAAAAAAAAxwA4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T06:06:55.659Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T06:06:55.659Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 4,
               "Title": "ChatApp.csproj",
               "DocumentMoniker": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\ChatApp.csproj",
               "RelativeDocumentMoniker": "ChatApp.csproj",
@@ -115,14 +113,13 @@
               "RelativeDocumentMoniker": "Controllers\\AuthController.cs",
               "ToolTip": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\Controllers\\AuthController.cs",
               "RelativeToolTip": "Controllers\\AuthController.cs",
-              "ViewState": "AgIAAGQAAAAAAAAAAAAgwHwAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAmwHYAAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T06:00:43.726Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T06:00:43.726Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 7,
               "Title": "Message.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\Models\\Message.cs",
               "RelativeDocumentMoniker": "Models\\Message.cs",
@@ -130,18 +127,17 @@
               "RelativeToolTip": "Models\\Message.cs",
               "ViewState": "AgIAAAgAAAAAAAAAAAAQwBsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-09-15T05:46:51.062Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-09-15T05:46:51.062Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 3,
               "Title": "User.cs",
               "DocumentMoniker": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\Models\\User.cs",
               "RelativeDocumentMoniker": "Models\\User.cs",
               "ToolTip": "C:\\Users\\Admin\\Raj_Mishra\\ChatApp_API_UI\\ChatApp\\Models\\User.cs",
               "RelativeToolTip": "Models\\User.cs",
-              "ViewState": "AgIAADgAAAAAAAAAAAAywEoAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAYwBYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-09-15T05:46:01.118Z"
             }

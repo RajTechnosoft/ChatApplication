@@ -277,7 +277,6 @@
             connection.on("ReceiveMessage", (senderId, message, timestamp) => {
                 const senderItem = $(".user-item[data-userid='" + senderId + "']");
                 if (senderItem.length === 0) return;
-
                 const senderName = senderItem.find(".user-name").text();
                 const msgEl = `<div class="message received">
                         <div class="message-sender">${senderName}</div>
